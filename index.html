@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LinkPulse | Service health</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+  <header><strong><span>∿</span> LinkPulse</strong><div><button id="demo">Demo</button> <button id="load">Import snapshot</button> <input type="file" id="file" accept=".json" hidden></div></header>
+  <div class="bar"><div><small>NETWORK OPERATIONS</small><h1>Service health</h1></div><p id="source" role="status"></p></div>
+  <div id="stats"></div>
+  <section><div class="bar"><h2>TCP endpoints</h2><label>Show <select id="filter"><option>All services</option><option>Offline</option><option>Slow</option><option>Online</option></select></label></div>
+    <div class="scroll"><table><thead><tr><th>Service</th><th>Status</th><th>Connect time</th><th>Recent checks</th><th>Success rate</th></tr></thead><tbody id="list"></tbody></table></div>
+  </section>
+  <section><div class="bar"><h2>Outages and recoveries</h2><span>Latest 8 changes · local time</span></div><div id="events"></div></section>
+  <footer>Slow: 200 ms or more · Last 60 checks per service · A TCP connection does not verify application health.</footer>
+</main><script src="app.js"></script></body></html>
