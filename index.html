@@ -4,12 +4,18 @@
 <title>LinkPulse | Service health</title><link rel="stylesheet" href="style.css"></head>
 <body>
 <main>
-  <header><strong><span>∿</span> LinkPulse</strong><div><button id="demo">Demo</button> <button id="load">Import snapshot</button> <input type="file" id="file" accept=".json" hidden></div></header>
+  <header><strong><span>∿</span> LinkPulse</strong><div><button id="live" hidden>Live</button> <button id="demo">Demo</button> <button id="load">Import snapshot</button> <input type="file" id="file" accept=".json" hidden></div></header>
   <div class="bar"><div><small>NETWORK OPERATIONS</small><h1>Service health</h1></div><p id="source" role="status"></p></div>
+  <p id="warning" role="alert" hidden></p>
   <div id="stats"></div>
-  <section><div class="bar"><h2>TCP endpoints</h2><label>Show <select id="filter"><option>All services</option><option>Offline</option><option>Slow</option><option>Online</option></select></label></div>
-    <div class="scroll"><table><thead><tr><th>Service</th><th>Status</th><th>Connect time</th><th>Recent checks</th><th>Success rate</th></tr></thead><tbody id="list"></tbody></table></div>
+  <section><div class="bar"><h2>TCP endpoints</h2><div class="actions"><button id="export" disabled>Export outages</button><label>Show <select id="filter"><option>All services</option><option>Offline</option><option>Slow</option><option>Online</option></select></label></div></div>
+    <div class="scroll"><table><thead><tr><th>Service</th><th>Status</th><th>Connect time</th><th>Recent checks</th><th>Success rate</th><th>Outage age</th></tr></thead><tbody id="list"></tbody></table></div>
+    <p id="empty" hidden>No services match this filter.</p>
   </section>
   <section><div class="bar"><h2>Outages and recoveries</h2><span>Latest 8 changes · local time</span></div><div id="events"></div></section>
-  <footer>Slow: 200 ms or more · Last 60 checks per service · A TCP connection does not verify application health.</footer>
+  <footer>Slow ≥ 200 ms · Success rate uses up to 60 TCP checks. Select a service for its history or import exported outages in Deskflow.</footer>
+  <dialog id="detail"><div class="bar"><small>ENDPOINT DETAILS</small><form method="dialog"><button>Close</button></form></div>
+    <h2 id="title"></h2><p id="address"></p><div id="summary"></div><p id="guide"></p>
+    <div class="scroll"><table><thead><tr><th>Checked at</th><th>Status</th><th>Result</th></tr></thead><tbody id="history"></tbody></table></div>
+  </dialog>
 </main><script src="app.js"></script></body></html>
