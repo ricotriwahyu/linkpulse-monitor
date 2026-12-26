@@ -1,5 +1,7 @@
 # LinkPulse | Network service monitor
 
+[![CI](https://github.com/ricotriwahyu/linkpulse-monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/ricotriwahyu/linkpulse-monitor/actions/workflows/ci.yml)
+
 Track TCP service availability, inspect connection times and hand failed checks to [Deskflow](https://github.com/ricotriwahyu/deskflow-helpdesk) for incident triage. Use a live loopback dashboard, import a saved snapshot, or try the offline demo.
 
 ![LinkPulse with simulated service health, check history and recovery events](dashboard.png)
